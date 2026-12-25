@@ -1,0 +1,46 @@
+{
+ "angry": [
+  "angry_7290b4fe.png",
+  "angry_862fd35c.png",
+  "angry_ac824de2.png",
+  "angry_ba8c0061.png"
+ ],
+ "happy": [
+  "happy_00a0839a.png",
+  "happy_58e61191.png",
+  "happy_ae145053.png",
+  "happy_aff9d8db.png",
+  "happy_c867b5a5.png"
+ ],
+ "sad": [
+  "sad_07c5c295.png",
+  "sad_1dd33ee5.png",
+  "sad_5f38b4cb.png",
+  "sad_b0954b0f.png",
+  "sad_ddb2cf3f.png"
+ ],
+ "shy": [
+  "shy_07ae64fe.png",
+  "shy_5a479baf.png",
+  "shy_66d47364.png",
+  "shy_789ab6c9.png",
+  "shy_d44351d2.png",
+  "shy_d9182993.png",
+  "shy_f49d0071.png"
+ ],
+ "speechless": [
+  "speechless_1715e026.png",
+  "speechless_175627de.png",
+  "speechless_1c4c6d75.png",
+  "speechless_3212341d.png",
+  "speechless_3f25909e.png",
+  "speechless_52d6b3f5.png"
+ ],
+ "tired": [
+  "tired_2ae98362.png",
+  "tired_494f56fb.png",
+  "tired_4dea894b.png",
+  "tired_9e1421e9.png",
+  "tired_d1dde52a.png"
+ ]
+}

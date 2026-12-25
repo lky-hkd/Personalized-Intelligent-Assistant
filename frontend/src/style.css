@@ -1,0 +1,1552 @@
+/* 深色玻璃拟态主题 */
+:root {
+  --bg: #070812;
+  --text: #e9ebf5;
+  --text-dim: #9aa0b8;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --accent: #7c6cff;
+  --accent-2: #35c2ff;
+  --danger: #ff6b81;
+  --radius: 20px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* 背景光斑 */
+/* 背景改成真人图以后这两团光斑就不需要了，留着会把画面染成紫色 */
+body::before,
+body::after {
+  content: none;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 顶栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 16px rgba(124, 108, 255, 0.9);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.brand-dot.off {
+  background: var(--danger);
+  box-shadow: 0 0 16px rgba(255, 107, 129, 0.7);
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.86); }
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sub.offline {
+  color: var(--danger);
+}
+
+/* 聊天区 */
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 4px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.chat::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+}
+
+.empty-tip {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 16px 0;
+  animation: rise 0.32s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  border-radius: 50%;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  background: var(--glass-strong);
+  backdrop-filter: blur(10px);
+}
+
+.msg.user .avatar {
+  color: #fff;
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 18px rgba(124, 108, 255, 0.35);
+}
+
+.content {
+  max-width: 74%;
+  padding: 11px 15px;
+  border-radius: 18px;
+  line-height: 1.68;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+}
+
+.msg.user .content {
+  color: #fff;
+  border: none;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 6px;
+  background: linear-gradient(135deg, rgba(124, 108, 255, 0.95), rgba(53, 194, 255, 0.9));
+  box-shadow: 0 10px 30px rgba(90, 100, 255, 0.35);
+}
+
+.msg.error .content {
+  border-color: rgba(255, 107, 129, 0.5);
+  color: #ffd7dd;
+}
+
+/* 等待回复的三点 */
+.msg.pending .content::after {
+  content: "•••";
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+.msg.pending .content {
+  min-width: 58px;
+}
+
+/* 语音消息气泡 */
+.voice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  min-width: 96px;
+}
+
+.voice-icon {
+  font-size: 12px;
+  letter-spacing: -1px;
+  color: var(--accent-2);
+  width: 14px;
+  text-align: center;
+}
+
+.voice.playing .voice-icon {
+  color: #fff;
+}
+
+.voice-len {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.voice.playing .voice-len {
+  color: var(--accent-2);
+}
+
+/* 曲库成品：在语音条上标出歌名 */
+.voice-song {
+  font-size: 12px;
+  color: var(--text-dim);
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 表情图：不要气泡底，直接贴一张，像微信里的图 */
+.msg.photo .content {
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.sticker {
+  display: block;
+  width: 168px;
+  max-height: 168px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+/* 点歌：曲库里没有时，把搜到的版本列出来让人挑 */
+.song-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 196px;
+  max-width: 250px;
+}
+
+.song-text {
+  margin: 0;
+}
+
+.song-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 9px;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.song-option:hover {
+  border-color: var(--line-strong);
+  background: rgba(124, 108, 255, 0.16);
+}
+
+.song-name {
+  font-size: 13px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-meta,
+.song-step {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+/* 播放中的波形 */
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  flex: 1;
+}
+
+.wave i {
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--text-dim);
+  opacity: 0.55;
+}
+
+.voice.playing .wave i {
+  background: var(--accent-2);
+  opacity: 1;
+  animation: waveBeat 0.9s ease-in-out infinite;
+}
+
+.wave i:nth-child(2) { animation-delay: 0.12s; }
+.wave i:nth-child(3) { animation-delay: 0.24s; }
+.wave i:nth-child(4) { animation-delay: 0.36s; }
+.wave i:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes waveBeat {
+  0%, 100% { height: 5px; }
+  50% { height: 15px; }
+}
+
+/* 语音/文字切换 */
+.voice-to-text {
+  font-size: 11px;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 1px 5px;
+  flex: none;
+}
+
+.voice-to-text:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.voice-to-text.inline {
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.voice-loading {
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+  opacity: 0.7;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* 输入区 */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 8px 0 16px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.composer:focus-within {
+  border-color: rgba(124, 108, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.14), var(--shadow);
+}
+
+.composer textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.55;
+  max-height: 160px;
+  padding: 8px 0;
+}
+
+.composer textarea::placeholder {
+  color: rgba(233, 235, 245, 0.36);
+}
+
+.send-btn {
+  flex: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 18px;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 22px rgba(110, 100, 255, 0.38);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.send-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.send-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* 通用按钮 */
+.icon-btn {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.icon-btn:hover {
+  background: var(--glass-strong);
+  border-color: var(--line-strong);
+}
+
+/* 语音开关：打开时高亮 */
+.icon-btn.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px rgba(110, 100, 255, 0.3);
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* 设置抽屉 */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 16, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(430px, 94vw);
+  overflow-y: auto;
+  padding: 20px 20px 32px;
+  border-left: 1px solid var(--line-strong);
+  background: rgba(16, 19, 36, 0.72);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.5);
+  animation: slide-in 0.28s cubic-bezier(0.22, 0.68, 0.28, 1);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(28px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.drawer-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.section {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--glass);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.section-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--accent-2);
+}
+
+.hint {
+  margin: 4px 0 14px;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.section label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.section input,
+.section textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.section input:focus,
+.section textarea:focus {
+  border-color: rgba(124, 108, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.13);
+}
+
+.section textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0 10px;
+  }
+
+  .content {
+    max-width: 80%;
+  }
+}
+
+/* ===== 舞台版：Live2D 形象铺满背景，聊天层叠在上面 ===== */
+.stage-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.stage-live2d,
+.stage-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* 贴纸小人：透明立绘站在输入框上方 */
+.stage-sticker {
+  display: grid;
+  place-items: end center;
+  padding-bottom: 96px;
+  pointer-events: none;
+}
+
+/* 视频舞台：透明 webm 站在输入框上方，动作就是逐帧动画 */
+.stage-video {
+  display: grid;
+  place-items: end center;
+  padding-bottom: 92px;
+  pointer-events: none;
+}
+
+/* 每个动作外面套一圈点击热区，透明窗里只有有颜色的像素才接得住鼠标 */
+.stage-hit {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: end center;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.stage-hit.on {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.stage-video-el {
+  display: block;
+  height: 74vh;
+  width: auto;
+  pointer-events: none;
+  background: transparent;
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.5));
+}
+
+.stage-face {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+  pointer-events: auto;
+  transform-origin: 50% 92%;
+  will-change: transform;
+}
+
+.stage-sticker-img {
+  height: 60vh;
+  max-height: 640px;
+  width: auto;
+  cursor: grab;
+  user-select: none;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.5));
+}
+
+/* 闭眼：用眼睑色盖住眼睛，底边那条弧线当睫毛 */
+.stage-eye {
+  position: absolute;
+  opacity: 0;
+  border-radius: 50%;
+  background: linear-gradient(#fde7dc 40%, #fbd8cf);
+  border-bottom: 2px solid #33456b;
+  /* 边缘柔一下，别露出一块能看出来的矩形 */
+  box-shadow: 0 0 4px 1px rgba(253, 231, 220, 0.95);
+  transition: opacity 0.05s linear;
+  pointer-events: none;
+}
+
+.stage-eye.on {
+  opacity: 1;
+}
+
+/* 张嘴：一个深色小嘴，靠 scale 开合 */
+.stage-mouth {
+  position: absolute;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #f08f8a, #8d3232 72%);
+  transform: scale(0.8, 0.2);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+/* 情绪上来时旁边弹出的小表情图 */
+.stage-mood {
+  position: absolute;
+  right: 16%;
+  top: 24%;
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  pointer-events: none;
+  animation: moodIn 0.42s cubic-bezier(0.2, 1.5, 0.4, 1) both, moodFloat 2.2s ease-in-out 0.42s infinite;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes moodIn {
+  from { opacity: 0; transform: scale(0.4) rotate(-10deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes moodFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+.stage-failed {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+/* 底部渐隐，让聊天文字压在角色身上也读得清 */
+.stage-glow {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 46vh;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 8, 18, 0) 0%, rgba(7, 8, 18, 0.32) 55%, rgba(7, 8, 18, 0.72) 100%);
+}
+
+.app {
+  max-width: none;
+  padding: 0;
+  z-index: 2;
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(7, 8, 18, 0.86), rgba(7, 8, 18, 0.12));
+  box-shadow: none;
+  z-index: 4;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.chat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 92px;
+  max-height: 48vh;
+  padding: 10px 6vw;
+  z-index: 3;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+}
+
+.empty-tip {
+  height: auto;
+  padding: 12px 0;
+}
+
+.msg .content > span {
+  background: rgba(12, 14, 26, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.msg.user .content > span {
+  background: linear-gradient(135deg, rgba(124, 108, 255, 0.92), rgba(53, 194, 255, 0.72));
+}
+
+.composer {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+  bottom: 22px;
+  margin: 0;
+  z-index: 5;
+  background: rgba(10, 12, 24, 0.72);
+}
+
+.drawer {
+  z-index: 20;
+}
+
+/* 输入框上方那排表情按钮 */
+.emotion-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+/* 打招呼时旁边飘起来的小手 */
+.wave-hand {
+  position: absolute;
+  left: 54%;
+  top: 33%;
+  z-index: 6;
+  font-size: 44px;
+  line-height: 1;
+  pointer-events: none;
+  transform-origin: 60% 85%;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  animation: waveHand 0.9s ease-in-out 2;
+}
+
+@keyframes waveHand {
+  0%, 100% { transform: rotate(-14deg) translateY(0); }
+  50% { transform: rotate(18deg) translateY(-8px); }
+}
+
+.emotion-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(10, 12, 24, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.emotion-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0;
+  }
+
+  .chat {
+    padding: 10px 12px;
+    bottom: 86px;
+  }
+
+  .composer {
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+  }
+
+  .emotion-bar {
+    bottom: 82px;
+  }
+}
+
+/* ===== 桌宠模式：整屏透明，只有她和一个气泡 ===== */
+html.pet-mode,
+html.pet-mode body,
+html.pet-mode #app {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+/* 深色底上的两团光斑在透明窗里会变成两块灰雾，直接关掉 */
+html.pet-mode body::before,
+html.pet-mode body::after {
+  display: none;
+}
+
+.pet-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* 站在桌面最底下，不许被输入区的留白顶起来 */
+html.pet-mode .stage-video {
+  padding-bottom: 0;
+}
+
+html.pet-mode .stage-hit.on {
+  /* 压到 1/255，肉眼看不出来。这样只有点在她身上那部分实心像素才有效 */
+  padding: 48px 48px 0;
+  background: rgba(0, 0, 0, 0.004);
+}
+
+/* 每个动作的素材宽高比不一样，热区必须钉死尺寸
+   不然点一下换了表情，热区跟着变，第二下就点到外面去了，双击也就废了 */
+html.pet-mode .stage-hit {
+  width: 360px;
+  height: 200px;
+  place-items: end center;
+}
+
+html.pet-mode .stage-video-el {
+  height: min(22vh, 200px);
+  max-width: 360px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+}
+
+html.pet-mode .stage-hit.on:active {
+  cursor: grabbing;
+}
+
+/* 右键弹出来的动作面板 */
+.pet-panel {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(560px, 92vw);
+  max-height: 62vh;
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 18, 30, 0.94);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  color: #e9ebf5;
+  z-index: 60;
+  pointer-events: auto;
+  font-size: 13px;
+}
+
+.pet-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #9aa0b8;
+}
+
+.pet-panel-x {
+  border: none;
+  background: transparent;
+  color: #9aa0b8;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.pet-panel-x:hover {
+  color: #fff;
+}
+
+.pet-panel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pet-panel-btn {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e9ebf5;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.pet-panel-btn:hover {
+  border-color: rgba(124, 108, 255, 0.7);
+  background: rgba(124, 108, 255, 0.2);
+}
+
+.pet-panel-btn.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, #7c6cff, #35c2ff);
+  color: #fff;
+}
+
+/* ===== 实用工具面板：待办 便签 番茄钟 ===== */
+.tools-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tools-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 5, 12, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+.tools-card {
+  position: relative;
+  width: min(520px, 92vw);
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--line-strong);
+  background: rgba(16, 18, 30, 0.96);
+  box-shadow: var(--shadow);
+  animation: rise 0.24s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+}
+
+.tools-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.tools-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.tools-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tools-tab {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--text-dim);
+  border-radius: 11px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.tools-tab.on {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.tools-badge {
+  margin-left: 4px;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.tools-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.tools-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tools-input,
+.tools-time {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.tools-time {
+  flex: 0 0 178px;
+  color: var(--text-dim);
+  color-scheme: dark;
+}
+
+.tools-input:focus,
+.tools-time:focus {
+  border-color: rgba(124, 108, 255, 0.6);
+}
+
+.tools-add {
+  flex: none;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.tools-ghost {
+  flex: none;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tools-empty {
+  margin: 4px 2px;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.tools-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 46vh;
+}
+
+.tools-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tools-item.done .tools-item-text {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.tools-check {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tools-check.on {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 10px rgba(124, 108, 255, 0.6);
+}
+
+.tools-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tools-item-text {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.tools-item-due {
+  font-size: 11px;
+  color: var(--accent-2);
+}
+
+.tools-del {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.tools-del:hover {
+  color: var(--danger);
+}
+
+.tools-body.timer {
+  align-items: center;
+  padding: 10px 0 4px;
+}
+
+.timer-mode {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.timer-clock {
+  margin: 6px 0 14px;
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.timer-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* 气泡贴在她脑袋右边，别飘太高 */
+/* 做成白色云朵：主体圆角加两个凸起，左侧一个小尖角指回她的脸 */
+.pet-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(min(22vh, 200px) - 56px);
+  max-width: 210px;
+  padding: 11px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #1b1e2b;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.26));
+  pointer-events: none;
+  animation: petBubbleIn 0.22s cubic-bezier(0.22, 0.68, 0.28, 1) both;
+}
+
+.pet-bubble-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* 上沿两个圆鼓包，做出云朵那种软乎乎的边 */
+.pet-bubble::before,
+.pet-bubble::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.pet-bubble::before {
+  width: 26px;
+  height: 26px;
+  left: 16%;
+  top: -11px;
+}
+
+.pet-bubble::after {
+  width: 32px;
+  height: 32px;
+  right: 18%;
+  top: -15px;
+}
+
+/* 左侧的小尖角，指着她的脸 */
+.pet-bubble-tail {
+  position: absolute;
+  left: -5px;
+  top: 58%;
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 0 0 0 5px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* 她走到屏幕右半边时气泡整个翻到左手边，尖角也换到右边 */
+.pet-bubble.flip {
+  transform: translateX(-100%);
+}
+
+.pet-bubble.flip .pet-bubble-tail {
+  left: auto;
+  right: -5px;
+  border-radius: 0 5px 0 0;
+}
+
+/* 桌宠模式下的迷你输入条：平时几乎隐形，鼠标移上去或者开始打字才亮起来 */
+.pet-say {
+  position: absolute;
+  left: 50%;
+  bottom: calc(min(22vh, 200px) + 10px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 250px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 18, 30, 0.72);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  /* 平时完全藏着，点她一下才出来，两分钟没动静自己收回去 */
+  opacity: 0;
+  transition: opacity 0.22s ease, border-color 0.22s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.pet-say.on {
+  opacity: 0.16;
+  pointer-events: auto;
+}
+
+.pet-say.on:hover,
+.pet-say.on:focus-within {
+  opacity: 1;
+  border-color: rgba(124, 108, 255, 0.55);
+}
+
+.pet-say-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 4px 0;
+}
+
+.pet-say-input::placeholder {
+  color: rgba(233, 235, 245, 0.42);
+}
+
+.pet-say-go {
+  flex: none;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+@keyframes petBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 桌宠模式下她偶尔的小提示，别用正文气泡抢戏 */
+.pet-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: rgba(233, 235, 245, 0.42);
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ===== 网页版背景皮肤：深色玻璃 + 细网格 + 两团慢慢呼吸的光晕 ===== */
+.bg-skin {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(124, 108, 255, 0.16), transparent 62%),
+    linear-gradient(180deg, #06070f 0%, #080a16 55%, #0a0d1c 100%);
+}
+
+/* 动态壁纸铺满整屏，无声循环播，上面压一层渐变压暗 */
+.bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 100% at 50% 40%, rgba(4, 6, 14, 0.34) 0%, rgba(4, 6, 14, 0.66) 60%, rgba(3, 4, 10, 0.86) 100%),
+    linear-gradient(180deg, rgba(5, 6, 16, 0.56) 0%, rgba(5, 6, 16, 0.3) 38%, rgba(4, 5, 12, 0.68) 100%);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: -12%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(circle at 50% 38%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 76%);
+  mask-image: radial-gradient(circle at 50% 38%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 76%);
+  animation: gridDrift 72s linear infinite;
+}
+
+@keyframes gridDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-48px, -48px, 0); }
+}
+
+.bg-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.bg-aurora.a {
+  width: 58vw;
+  height: 58vw;
+  left: -14vw;
+  top: -20vw;
+  background: radial-gradient(circle, rgba(124, 108, 255, 0.55), transparent 68%);
+  animation: auroraA 28s ease-in-out infinite alternate;
+}
+
+.bg-aurora.b {
+  width: 54vw;
+  height: 54vw;
+  right: -16vw;
+  bottom: -22vw;
+  background: radial-gradient(circle, rgba(53, 194, 255, 0.4), transparent 68%);
+  animation: auroraB 34s ease-in-out infinite alternate;
+}
+
+@keyframes auroraA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+}
+
+@keyframes auroraB {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-5vw, -3vh, 0) scale(1); }
+}
+
+/* 背景层已经有两个光晕了，原来那两块模糊的光斑就别再叠一层 */
+body::before,
+body::after {
+  display: none;
+}
+
+/* ===== 开屏片头：铺满窗口放一段 intro ===== */
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #04050a;
+}
+
+.boot-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #04050a;
+}

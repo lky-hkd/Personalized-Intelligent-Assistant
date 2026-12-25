@@ -1,0 +1,68 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: aicompany
+
+# 本地 Ollama 配置：换模型只改这里的 model（qwen3:8b / glm4:9b / qwen2.5:7b-instruct / companion:4b-v3）
+ollama:
+  base-url: http://127.0.0.1:11434
+  model: qwen3:8b
+  temperature: 0.7
+  num-ctx: 4096
+  # 8B 容易把上一句原样复读，惩罚调高一点打断循环
+  repeat-penalty: 1.3
+  # 光靠 repeat-penalty 压不住“一句话里越叠越长地重来一遍”，再加这两个按词频扣分
+  frequency-penalty: 0.6
+  presence-penalty: 0.3
+  num-predict: 220
+
+# 每次发给模型的历史消息条数
+history:
+  recent: 14
+  # 聊天记录最多留几条，超了从最老的删
+  max: 400
+
+# 自动提炼的长期记忆最多留几条，超了从最老的删。手填的画像不占额度、不过期
+memory:
+  max: 20
+
+# 画像、聊天记录、长期记忆存在这里，重启自动读回
+companion:
+  data-dir: ./data
+
+# 语音：本地 GPT-SoVITS（SakuraTTS），音色由参考音频决定
+tts:
+  http:
+    # SakuraTTS / GPT-SoVITS api_v2 的合成接口
+    url: http://127.0.0.1:9880/tts
+    # 参考音频 + 它对应的文本，这两项决定音色；换声音只改这两行
+    # 现在用的是 RVC v2 输出的纯干声清唱（《雨爱》前 10 秒），无伴奏、0 混响
+    ref-audio: D:/AICompany/tools/voices/dafeiyu/sing_b_6s.wav
+    prompt-text: 希望雨能下不停，让想念继续
+    prompt-lang: all_zh
+    text-lang: all_zh
+    media-type: wav
+    # 唱歌也用同一套，留空即共用上面
+    sing-ref-audio: ""
+    sing-prompt-text: ""
+
+# QQ 接入：NapCat + OneBot11
+# NapCat 里 HTTP 服务端口填 3000，HTTP 上报地址填 http://127.0.0.1:8081/api/qq/event
+qq:
+  enabled: true
+  napcat-url: http://127.0.0.1:3000
+  # 调协议端 HTTP API 用的令牌，填协议端里配的 accessToken
+  token: ""
+  # 协议端往 /api/qq/event 上报时的校验令牌，留空不校验（只接受本机回环地址）
+  webhook-token: ""
+  group:
+    # 群里没被@时主动接话的概率，0 就是只在被@时说话
+    chat-probability: 0.06
+    # 同一个群两次主动插话最少隔多少秒
+    chat-cooldown: 180
+
+logging:
+  level:
+    com.lky: INFO

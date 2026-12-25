@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 伴侣</title>
+    <!-- Live2D 官方的 Cubism Core 运行时，必须在使用模型前加载 -->
+    <script src="/live2d/live2dcubismcore.min.js"></script>
+    <!-- 桌宠模式：页面一进来就切透明背景，别先闪一下深色底 -->
+    <script>
+      if (location.search.indexOf('pet=1') >= 0) {
+        document.documentElement.classList.add('pet-mode')
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
